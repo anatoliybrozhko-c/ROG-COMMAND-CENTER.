@@ -1,0 +1,1115 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b13">
+<title>ROG COMMAND CENTER 4.0</title>
+
+<style>
+:root {
+    --bg: #080b13;
+    --panel: #111827;
+    --panel2: #172235;
+    --neon: #00eaff;
+    --glow: 60%;
+    --text: #f2f6ff;
+    --muted: #91a0b8;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background:
+        radial-gradient(circle at 50% 0%, #15243b 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding-bottom: 85px;
+}
+
+header {
+    padding: 20px 16px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.logo span {
+    color: var(--neon);
+    text-shadow: 0 0 15px var(--neon);
+}
+
+.version {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.status {
+    font-size: 11px;
+    color: var(--neon);
+    border: 1px solid var(--neon);
+    padding: 7px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+main {
+    padding: 15px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.page {
+    display: none;
+    animation: appear .2s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(5px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h2 {
+    font-size: 21px;
+    margin: 10px 0 18px;
+}
+
+h3 {
+    font-size: 14px;
+    margin: 0 0 14px;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.card {
+    background: linear-gradient(145deg, var(--panel2), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 13px;
+    box-shadow: 0 0 calc(var(--glow) * .18) color-mix(in srgb, var(--neon) 15%, transparent);
+}
+
+.metric-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.metric-value {
+    font-size: 26px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.metric-value small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.bar {
+    height: 7px;
+    background: #263349;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.bar div {
+    height: 100%;
+    width: 0%;
+    background: var(--neon);
+    box-shadow: 0 0 12px var(--neon);
+    transition: width .3s;
+}
+
+.big-card {
+    margin-bottom: 15px;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    background: rgba(0,234,255,.07);
+    border-radius: 10px;
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+button.primary {
+    background: var(--neon);
+    color: #061018;
+    font-weight: 800;
+}
+
+button.danger {
+    border-color: #ff526b;
+    color: #ff7183;
+    background: rgba(255,82,107,.08);
+}
+
+button.secondary {
+    border-color: var(--border);
+    color: var(--text);
+    background: var(--panel2);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+input, select {
+    width: 100%;
+    background: #0b1220;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 9px;
+    outline: none;
+    margin: 7px 0 12px;
+}
+
+input:focus, select:focus {
+    border-color: var(--neon);
+}
+
+label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.actions button {
+    flex: 1;
+}
+
+nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: rgba(8,11,19,.96);
+    backdrop-filter: blur(15px);
+    border-top: 1px solid var(--border);
+    padding: 8px 3px calc(8px + env(safe-area-inset-bottom));
+}
+
+.tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 9px 2px;
+    font-size: 10px;
+    border-radius: 8px;
+}
+
+.tab.active {
+    color: var(--neon);
+    background: rgba(0,234,255,.09);
+}
+
+.tab .ico {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.process {
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+}
+
+.process:last-child {
+    border-bottom: none;
+}
+
+.process-name {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.process-info {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.process button {
+    padding: 7px 9px;
+    font-size: 11px;
+}
+
+canvas {
+    width: 100%;
+    height: 180px;
+    display: block;
+}
+
+.color-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0;
+}
+
+.color-dot {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    padding: 0;
+    border: 2px solid white;
+}
+
+.notice {
+    background: rgba(0,234,255,.06);
+    border: 1px solid rgba(0,234,255,.2);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    padding: 15px;
+}
+
+@media (min-width: 650px) {
+    .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    main {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <div class="logo">ROG <span>COMMAND CENTER</span></div>
+        <div class="version">GAMING CONTROL SYSTEM · VERSION 4.0</div>
+    </div>
+    <div class="status" id="pcStatus">● DEMO MODE</div>
+</header>
+
+<main>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+    <h2 data-i="dashboard">Главная панель</h2>
+
+    <div class="card big-card">
+        <div class="row">
+            <div>
+                <div class="metric-label" data-i="systemStatus">Состояние системы</div>
+                <div class="metric-value" style="font-size:19px;color:var(--neon)" data-i="onlineDemo">DEMO ONLINE</div>
+            </div>
+            <div style="font-size:32px">⚡</div>
+        </div>
+        <p class="muted" data-i="welcome">Добро пожаловать в ROG COMMAND CENTER</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="metric-label">CPU</div>
+            <div class="metric-value" id="dashCpu">35%</div>
+            <div class="bar"><div id="dashCpuBar"></div></div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">GPU</div>
+            <div class="metric-value" id="dashGpu">42%</div>
+            <div class="bar"><div id="dashGpuBar"></div></div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label">RAM</div>
+            <div class="metric-value" id="dashRam">58%</div>
+            <div class="bar"><div id="dashRamBar"></div></div>
+        </div>
+
+        <div class="card">
+            <div class="metric-label" data-i="temperature">Температура</div>
+            <div class="metric-value" id="dashTemp">62°C</div>
+            <div class="bar"><div id="dashTempBar"></div></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 data-i="quickActions">Быстрые действия</h3>
+        <div class="actions">
+            <button onclick="showPage('monitoring')" data-i="monitoring">Мониторинг</button>
+            <button onclick="showPage('tasks')" data-i="tasks">Задачи</button>
+        </div>
+    </div>
+</section>
+
+<!-- MONITORING -->
+<section class="page" id="monitoring">
+    <h2 data-i="monitoring">Мониторинг</h2>
+
+    <div class="grid">
+        <div class="card">
+            <div class="metric-label">CPU</div>
+            <div class="metric-value" id="monCpu">35%</div>
+            <div class="bar"><div id="monCpuBar"></div></div>
+        </div>
+        <div class="card">
+            <div class="metric-label">GPU</div>
+            <div class="metric-value" id="monGpu">42%</div>
+            <div class="bar"><div id="monGpuBar"></div></div>
+        </div>
+        <div class="card">
+            <div class="metric-label">RAM</div>
+            <div class="metric-value" id="monRam">58%</div>
+            <div class="bar"><div id="monRamBar"></div></div>
+        </div>
+        <div class="card">
+            <div class="metric-label" data-i="temperature">Температура</div>
+            <div class="metric-value" id="monTemp">62°C</div>
+            <div class="bar"><div id="monTempBar"></div></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="row">
+            <h3 data-i="performanceGraph">График нагрузки</h3>
+            <span class="muted" data-i="demoData">Демо-данные</span>
+        </div>
+        <canvas id="performanceChart" width="700" height="220"></canvas>
+    </div>
+
+    <div class="notice" data-i="demoWarning">
+        Показатели демонстрационные. Для реального мониторинга потребуется подключение Windows-модуля.
+    </div>
+</section>
+
+<!-- TASKS -->
+<section class="page" id="tasks">
+    <h2 data-i="tasks">Задачи</h2>
+
+    <div class="card">
+        <label data-i="searchProcess">Поиск процесса</label>
+        <input id="searchProcess" type="text" placeholder="Поиск...">
+
+        <label data-i="sortBy">Сортировка</label>
+        <select id="sortProcess">
+            <option value="memory" data-i="sortMemory">По памяти</option>
+            <option value="cpu" data-i="sortCpu">По CPU</option>
+            <option value="name" data-i="sortName">По имени</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <div class="row">
+            <h3 data-i="processList">Список процессов</h3>
+            <span class="muted" id="processCount">8</span>
+        </div>
+        <div id="processList"></div>
+    </div>
+
+    <div class="notice" data-i="taskWarning">
+        Это демонстрационный список. Завершение процесса не влияет на настоящий компьютер.
+    </div>
+</section>
+
+<!-- CONTROL -->
+<section class="page" id="control">
+    <h2 data-i="control">Управление ПК</h2>
+
+    <div class="card">
+        <h3 data-i="connection">Подключение</h3>
+        <div class="row">
+            <span class="muted" data-i="connectionStatus">Статус подключения</span>
+            <strong id="connectionText" style="color:var(--neon)">DEMO</strong>
+        </div>
+        <br>
+        <div class="actions">
+            <button class="primary" onclick="demoConnect()" data-i="connect">Подключить</button>
+            <button class="danger" onclick="demoDisconnect()" data-i="disconnect">Отключить</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 data-i="pcActions">Действия</h3>
+        <div class="actions">
+            <button onclick="demoAction('volume')" data-i="volume">Звук</button>
+            <button onclick="demoAction('launch')" data-i="launch">Запуск игры</button>
+            <button onclick="demoAction('lock')" data-i="lock">Блокировка</button>
+            <button class="danger" onclick="demoAction('restart')" data-i="restart">Перезагрузка</button>
+        </div>
+        <p class="muted" id="actionResult"></p>
+        <div class="notice" data-i="controlWarning">
+            Кнопки пока демонстрационные. Они не выполняют команды на компьютере.
+        </div>
+    </div>
+
+    <div class="card">
+        <h3 data-i="networkSettings">Сетевые настройки</h3>
+
+        <label data-i="ipAddress">IP-адрес компьютера</label>
+        <input id="pcIp" type="text" placeholder="192.168.1.100">
+
+        <label data-i="port">Порт</label>
+        <input id="pcPort" type="number" placeholder="8080">
+
+        <label data-i="token">Токен подключения</label>
+        <input id="pcToken" type="password" placeholder="Token">
+
+        <button class="primary" style="width:100%" onclick="saveConnection()" data-i="save">Сохранить</button>
+    </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="page" id="settings">
+    <h2 data-i="settings">Настройки</h2>
+
+    <div class="card">
+        <h3 data-i="language">Язык</h3>
+        <select id="language">
+            <option value="ru">Русский</option>
+            <option value="uk">Українська</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <h3 data-i="themeColor">Цвет оформления</h3>
+
+        <div class="color-list">
+            <button class="color-dot" style="background:#00eaff" data-color="#00eaff" aria-label="Cyan"></button>
+            <button class="color-dot" style="background:#ff1744" data-color="#ff1744" aria-label="Red"></button>
+            <button class="color-dot" style="background:#a855f7" data-color="#a855f7" aria-label="Purple"></button>
+            <button class="color-dot" style="background:#00ff88" data-color="#00ff88" aria-label="Green"></button>
+            <button class="color-dot" style="background:#ff9d00" data-color="#ff9d00" aria-label="Orange"></button>
+            <button class="color-dot" style="background:#4287ff" data-color="#4287ff" aria-label="Blue"></button>
+        </div>
+
+        <label data-i="customColor">Свой цвет</label>
+        <input type="color" id="customColor" value="#00eaff">
+    </div>
+
+    <div class="card">
+        <h3 data-i="brightness">Яркость эффектов</h3>
+        <div class="row">
+            <label data-i="glowIntensity">Интенсивность свечения</label>
+            <strong id="brightnessValue">60%</strong>
+        </div>
+        <input type="range" id="brightness" min="0" max="100" value="60">
+    </div>
+
+    <div class="card">
+        <h3 data-i="otherSettings">Дополнительно</h3>
+        <button class="danger" style="width:100%" onclick="resetSettings()" data-i="reset">Сбросить настройки</button>
+    </div>
+</section>
+
+</main>
+
+<nav>
+    <button class="tab active" data-page="dashboard">
+        <span class="ico">⌂</span><span data-i="dashboardShort">Главная</span>
+    </button>
+    <button class="tab" data-page="monitoring">
+        <span class="ico">▥</span><span data-i="monitoringShort">Мониторинг</span>
+    </button>
+    <button class="tab" data-page="tasks">
+        <span class="ico">☷</span><span data-i="tasksShort">Задачи</span>
+    </button>
+    <button class="tab" data-page="control">
+        <span class="ico">⌘</span><span data-i="controlShort">Управление</span>
+    </button>
+    <button class="tab" data-page="settings">
+        <span class="ico">⚙</span><span data-i="settingsShort">Настройки</span>
+    </button>
+</nav>
+
+<footer>ROG COMMAND CENTER 4.0 · DEMO BUILD</footer>
+
+<script>
+// ===============================
+// TRANSLATIONS
+// ===============================
+
+const T = {
+ru: {
+    dashboard:"Главная панель", dashboardShort:"Главная",
+    monitoring:"Мониторинг", monitoringShort:"Мониторинг",
+    tasks:"Задачи", tasksShort:"Задачи",
+    control:"Управление ПК", controlShort:"Управление",
+    settings:"Настройки", settingsShort:"Настройки",
+    systemStatus:"Состояние системы", onlineDemo:"DEMO ONLINE",
+    welcome:"Добро пожаловать в ROG COMMAND CENTER",
+    temperature:"Температура", quickActions:"Быстрые действия",
+    performanceGraph:"График нагрузки", demoData:"Демо-данные",
+    demoWarning:"Показатели демонстрационные. Для реального мониторинга потребуется подключение Windows-модуля.",
+    searchProcess:"Поиск процесса", searchPlaceholder:"Поиск...",
+    sortBy:"Сортировка", sortMemory:"По памяти",
+    sortCpu:"По CPU", sortName:"По имени",
+    processList:"Список процессов", taskWarning:"Это демонстрационный список. Завершение процесса не влияет на настоящий компьютер.",
+    connection:"Подключение", connectionStatus:"Статус подключения",
+    connect:"Подключить", disconnect:"Отключить",
+    pcActions:"Действия", volume:"Звук", launch:"Запуск игры",
+    lock:"Блокировка", restart:"Перезагрузка",
+    actionDone:"Демонстрация действия: ",
+    controlWarning:"Кнопки пока демонстрационные. Они не выполняют команды на компьютере.",
+    networkSettings:"Сетевые настройки", ipAddress:"IP-адрес компьютера",
+    port:"Порт", token:"Токен подключения", save:"Сохранить",
+    language:"Язык", themeColor:"Цвет оформления",
+    customColor:"Свой цвет", brightness:"Яркость эффектов",
+    glowIntensity:"Интенсивность свечения",
+    otherSettings:"Дополнительно", reset:"Сбросить настройки",
+    connected:"Подключено (демо)", disconnected:"Отключено",
+    saved:"Настройки сохранены", terminate:"Завершить",
+    terminated:"Завершён (демо)", noProcesses:"Процессы не найдены"
+},
+uk: {
+    dashboard:"Головна панель", dashboardShort:"Головна",
+    monitoring:"Моніторинг", monitoringShort:"Моніторинг",
+    tasks:"Завдання", tasksShort:"Завдання",
+    control:"Керування ПК", controlShort:"Керування",
+    settings:"Налаштування", settingsShort:"Налаштування",
+    systemStatus:"Стан системи", onlineDemo:"DEMO ONLINE",
+    welcome:"Ласкаво просимо до ROG COMMAND CENTER",
+    temperature:"Температура", quickActions:"Швидкі дії",
+    performanceGraph:"Графік навантаження", demoData:"Демо-дані",
+    demoWarning:"Показники демонстраційні. Для реального моніторингу потрібне підключення Windows-модуля.",
+    searchProcess:"Пошук процесу", searchPlaceholder:"Пошук...",
+    sortBy:"Сортування", sortMemory:"За пам'яттю",
+    sortCpu:"За CPU", sortName:"За назвою",
+    processList:"Список процесів", taskWarning:"Це демонстраційний список. Завершення процесу не впливає на справжній комп'ютер.",
+    connection:"Підключення", connectionStatus:"Статус підключення",
+    connect:"Підключити", disconnect:"Відключити",
+    pcActions:"Дії", volume:"Звук", launch:"Запуск гри",
+    lock:"Блокування", restart:"Перезавантаження",
+    actionDone:"Демонстрація дії: ",
+    controlWarning:"Кнопки поки демонстраційні. Вони не виконують команди на комп'ютері.",
+    networkSettings:"Мережеві налаштування", ipAddress:"IP-адреса комп'ютера",
+    port:"Порт", token:"Токен підключення", save:"Зберегти",
+    language:"Мова", themeColor:"Колір оформлення",
+    customColor:"Власний колір", brightness:"Яскравість ефектів",
+    glowIntensity:"Інтенсивність світіння",
+    otherSettings:"Додатково", reset:"Скинути налаштування",
+    connected:"Підключено (демо)", disconnected:"Відключено",
+    saved:"Налаштування збережено", terminate:"Завершити",
+    terminated:"Завершено (демо)", noProcesses:"Процеси не знайдено"
+},
+en: {
+    dashboard:"Dashboard", dashboardShort:"Home",
+    monitoring:"Monitoring", monitoringShort:"Monitor",
+    tasks:"Tasks", tasksShort:"Tasks",
+    control:"PC Control", controlShort:"Control",
+    settings:"Settings", settingsShort:"Settings",
+    systemStatus:"System status", onlineDemo:"DEMO ONLINE",
+    welcome:"Welcome to ROG COMMAND CENTER",
+    temperature:"Temperature", quickActions:"Quick actions",
+    performanceGraph:"Performance graph", demoData:"Demo data",
+    demoWarning:"These are demo metrics. A Windows companion module is required for real monitoring.",
+    searchProcess:"Search process", searchPlaceholder:"Search...",
+    sortBy:"Sort by", sortMemory:"By memory",
+    sortCpu:"By CPU", sortName:"By name",
+    processList:"Process list", taskWarning:"This is a demo list. Ending a process does not affect your real computer.",
+    connection:"Connection", connectionStatus:"Connection status",
+    connect:"Connect", disconnect:"Disconnect",
+    pcActions:"Actions", volume:"Volume", launch:"Launch game",
+    lock:"Lock", restart:"Restart",
+    actionDone:"Demo action: ",
+    controlWarning:"These buttons are demos. They do not execute commands on your computer.",
+    networkSettings:"Network settings", ipAddress:"Computer IP address",
+    port:"Port", token:"Connection token", save:"Save",
+    language:"Language", themeColor:"Theme color",
+    customColor:"Custom color", brightness:"Effects brightness",
+    glowIntensity:"Glow intensity",
+    otherSettings:"Other settings", reset:"Reset settings",
+    connected:"Connected (demo)", disconnected:"Disconnected",
+    saved:"Settings saved", terminate:"End",
+    terminated:"Ended (demo)", noProcesses:"No processes found"
+}
+};
+
+// ===============================
+// APPLICATION STATE
+// ===============================
+
+let lang = localStorage.getItem("rogLanguage") || "ru";
+let connected = localStorage.getItem("rogDemoConnected") === "true";
+
+let values = {
+    cpu:35,
+    gpu:42,
+    ram:58,
+    temp:62
+};
+
+let samples = [];
+
+let processes = [
+    {name:"System",cpu:3,memory:420},
+    {name:"Chrome",cpu:15,memory:1250},
+    {name:"Steam",cpu:5,memory:620},
+    {name:"CS2",cpu:25,memory:3200},
+    {name:"Discord",cpu:7,memory:480},
+    {name:"Explorer",cpu:2,memory:210},
+    {name:"Spotify",cpu:4,memory:350},
+    {name:"Background Service",cpu:1,memory:150}
+];
+
+function tr(key) {
+    return (T[lang] && T[lang][key]) || T.en[key] || key;
+}
+
+// ===============================
+// NAVIGATION
+// ===============================
+
+function showPage(page) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.querySelectorAll(".tab").forEach(t => {
+        t.classList.remove("active");
+    });
+
+    const pageElement = document.getElementById(page);
+    const tabElement = document.querySelector('[data-page="' + page + '"]');
+
+    if (pageElement) pageElement.classList.add("active");
+    if (tabElement) tabElement.classList.add("active");
+
+    if (page === "monitoring") drawChart();
+
+    window.scrollTo(0, 0);
+}
+
+document.querySelectorAll(".tab").forEach(button => {
+    button.addEventListener("click", () => {
+        showPage(button.dataset.page);
+    });
+});
+
+// ===============================
+// LANGUAGE
+// ===============================
+
+function applyLanguage() {
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-i]").forEach(el => {
+        const key = el.dataset.i;
+        const translation = tr(key);
+
+        if (translation) {
+            el.textContent = translation;
+        }
+    });
+
+    const language = document.getElementById("language");
+    const search = document.getElementById("searchProcess");
+    const sort = document.getElementById("sortProcess");
+
+    if (language) language.value = lang;
+    if (search) search.placeholder = tr("searchPlaceholder");
+
+    if (sort && sort.options.length >= 3) {
+        sort.options[0].textContent = tr("sortMemory");
+        sort.options[1].textContent = tr("sortCpu");
+        sort.options[2].textContent = tr("sortName");
+    }
+
+    updateConnection();
+    renderProcesses();
+
+    localStorage.setItem("rogLanguage", lang);
+}
+
+document.getElementById("language").addEventListener("change", e => {
+    lang = e.target.value;
+    applyLanguage();
+});
+
+// ===============================
+// DEMO METRICS
+// ===============================
+
+function updateMetric(id, value, suffix = "%") {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value + suffix;
+}
+
+function updateBar(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.style.width = value + "%";
+}
+
+function updateMetrics() {
+    updateMetric("dashCpu", values.cpu);
+    updateMetric("dashGpu", values.gpu);
+    updateMetric("dashRam", values.ram);
+    updateMetric("dashTemp", values.temp, "°C");
+
+    updateMetric("monCpu", values.cpu);
+    updateMetric("monGpu", values.gpu);
+    updateMetric("monRam", values.ram);
+    updateMetric("monTemp", values.temp, "°C");
+
+    updateBar("dashCpuBar", values.cpu);
+    updateBar("dashGpuBar", values.gpu);
+    updateBar("dashRamBar", values.ram);
+    updateBar("dashTempBar", values.temp);
+
+    updateBar("monCpuBar", values.cpu);
+    updateBar("monGpuBar", values.gpu);
+    updateBar("monRamBar", values.ram);
+    updateBar("monTempBar", values.temp);
+}
+
+function randomMetrics() {
+    values.cpu = Math.max(5, Math.min(100, values.cpu + Math.round(Math.random()*12 - 6)));
+    values.gpu = Math.max(5, Math.min(100, values.gpu + Math.round(Math.random()*12 - 6)));
+    values.ram = Math.max(5, Math.min(100, values.ram + Math.round(Math.random()*4 - 2)));
+    values.temp = Math.max(35, Math.min(95, values.temp + Math.round(Math.random()*4 - 2)));
+
+    samples.push(values.cpu);
+
+    if (samples.length > 35) samples.shift();
+
+    updateMetrics();
+
+    const monitoring = document.getElementById("monitoring");
+
+    if (monitoring && monitoring.classList.contains("active")) {
+        drawChart();
+    }
+}
+
+// ===============================
+// CHART
+// ===============================
+
+function drawChart() {
+    const canvas = document.getElementById("performanceChart");
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+    const width = canvas.width;
+    const height = canvas.height;
+
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.strokeStyle = "rgba(160,180,210,.16)";
+    ctx.lineWidth = 1;
+
+    for (let i = 1; i <= 4; i++) {
+        const y = height * i / 5;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+    }
+
+    const data = samples.length ? samples : [35,38,32,45,40,50,42,48];
+
+    ctx.beginPath();
+    ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--neon").trim();
+    ctx.lineWidth = 3;
+
+    data.forEach((value, index) => {
+        const x = data.length > 1 ? index * width / (data.length - 1) : 0;
+        const y = height - (value / 100) * height;
+
+        if (index === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    });
+
+    ctx.stroke();
+}
+
+// ===============================
+// PROCESSES
+// ===============================
+
+function renderProcesses() {
+    const container = document.getElementById("processList");
+    if (!container) return;
+
+    const searchElement = document.getElementById("searchProcess");
+    const sortElement = document.getElementById("sortProcess");
+
+    const search = searchElement ? searchElement.value.toLowerCase() : "";
+    const sort = sortElement ? sortElement.value : "memory";
+
+    let filtered = processes.filter(p => {
+        return p.name.toLowerCase().includes(search);
+    });
+
+    if (sort === "memory") {
+        filtered.sort((a,b) => b.memory - a.memory);
+    } else if (sort === "cpu") {
+        filtered.sort((a,b) => b.cpu - a.cpu);
+    } else {
+        filtered.sort((a,b) => a.name.localeCompare(b.name));
+    }
+
+    document.getElementById("processCount").textContent = filtered.length;
+
+    container.innerHTML = "";
+
+    if (filtered.length === 0) {
+        container.textContent = tr("noProcesses");
+        return;
+    }
+
+    filtered.forEach(process => {
+        const row = document.createElement("div");
+        row.className = "process";
+
+        const info = document.createElement("div");
+        info.className = "row";
+
+        const details = document.createElement("div");
+
+        const name = document.createElement("div");
+        name.className = "process-name";
+        name.textContent = process.name;
+
+        const stats = document.createElement("div");
+        stats.className = "process-info";
+        stats.textContent = "CPU: " + process.cpu + "% · RAM: " + process.memory + " MB";
+
+        details.appendChild(name);
+        details.appendChild(stats);
+
+        const button = document.createElement("button");
+        button.className = "danger";
+        button.textContent = tr("terminate");
+
+        button.addEventListener("click", () => {
+            process.cpu = 0;
+            process.memory = 0;
+            button.textContent = tr("terminated");
+            button.disabled = true;
+        });
+
+        info.appendChild(details);
+        info.appendChild(button);
+        row.appendChild(info);
+        container.appendChild(row);
+    });
+}
+
+document.getElementById("searchProcess").addEventListener("input", renderProcesses);
+document.getElementById("sortProcess").addEventListener("change", renderProcesses);
+
+// ===============================
+// CONNECTION DEMO
+// ===============================
+
+function updateConnection() {
+    const status = document.getElementById("pcStatus");
+    const text = document.getElementById("connectionText");
+
+    if (status) {
+        status.textContent = connected ? "● " + tr("connected") : "● DEMO MODE";
+    }
+
+    if (text) {
+        text.textContent = connected ? tr("connected") : tr("disconnected");
+    }
+}
+
+function demoConnect() {
+    connected = true;
+    localStorage.setItem("rogDemoConnected", "true");
+    updateConnection();
+}
+
+function demoDisconnect() {
+    connected = false;
+    localStorage.setItem("rogDemoConnected", "false");
+    updateConnection();
+}
+
+function demoAction(action) {
+    const names = {
+        volume: tr("volume"),
+        launch: tr("launch"),
+        lock: tr("lock"),
+        restart: tr("restart")
+    };
+
+    document.getElementById("actionResult").textContent =
+        tr("actionDone") + (names[action] || action);
+}
+
+// ===============================
+// NETWORK SETTINGS
+// ===============================
+
+function saveConnection() {
+    localStorage.setItem("rogPcIp", document.getElementById("pcIp").value);
+    localStorage.setItem("rogPcPort", document.getElementById("pcPort").value);
+    localStorage.setItem("rogPcToken", document.getElementById("pcToken").value);
+
+    alert(tr("saved"));
+}
+
+function loadConnection() {
+    document.getElementById("pcIp").value = localStorage.getItem("rogPcIp") || "";
+    document.getElementById("pcPort").value = localStorage.getItem("rogPcPort") || "";
+    document.getElementById("pcToken").value = localStorage.getItem("rogPcToken") || "";
+}
+
+// ===============================
+// COLOR SETTINGS
+// ===============================
+
+function setColor(color) {
+    if (!/^#[0-9a-fA-F]{6}$/.test(color)) return;
+
+    document.documentElement.style.setProperty("--neon", color);
+
+    const input = document.getElementById("customColor");
+    if (input) input.value = color;
+
+    localStorage.setItem("rogNeonColor", color);
+}
+
+document.querySelectorAll("[data-color]").forEach(button => {
+    button.addEventListener("click", () => {
+        setColor(button.dataset.color);
+    });
+});
+
+document.getElementById("customColor").addEventListener("input", e => {
+    setColor(e.target.value);
+});
+
+// ===============================
+// BRIGHTNESS
+// ===============================
+
+function setBrightness(value) {
+    value = Math.max(0, Math.min(100, Number(value)));
+
+    document.documentElement.style.setProperty("--glow", value + "%");
+
+    const brightness = document.getElementById("brightness");
+    const brightnessValue = document.getElementById("brightnessValue");
+
+    if (brightness) brightness.value = value;
+    if (brightnessValue) brightnessValue.textContent = value + "%";
+
+    localStorage.setItem("rogBrightness", value);
+}
+
+document.getElementById("brightness").addEventListener("input", e => {
+    setBrightness(e.target.value);
+});
+
+// ===============================
+// RESET SETTINGS
+// ===============================
+
+function resetSettings() {
+    if (!confirm("Сбросить настройки приложения?")) return;
+
+    [
+        "rogLanguage",
+        "rogNeonColor",
+        "rogBrightness",
+        "rogPcIp",
+        "rogPcPort",
+        "rogPcToken",
+        "rogDemoConnected"
+    ].forEach(key => localStorage.removeItem(key));
+
+    location.reload();
+}
+
+// ===============================
+// INITIALIZATION
+// ===============================
+
+function initializeApp() {
+    const savedColor = localStorage.getItem("rogNeonColor") || "#00eaff";
+    const savedBrightness = localStorage.getItem("rogBrightness") || "60";
+
+    document.getElementById("language").value = lang;
+
+    setColor(savedColor);
+    setBrightness(savedBrightness);
+
+    loadConnection();
+    updateConnection();
+    updateMetrics();
+    applyLanguage();
+    renderProcesses();
+    drawChart();
+
+    setInterval(randomMetrics, 2500);
+}
+
+initializeApp();
+
+</script>
+</body>
+</html>
